@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Certification;
 use App\Models\Document;
 use App\Models\Experience;
+use App\Models\Post;
 use App\Models\Project;
+use Illuminate\Http\Request;
 
 class PortfolioController extends Controller
 {
@@ -38,5 +40,44 @@ class PortfolioController extends Controller
         $documents = Document::with('project')->latest()->get();
 
         return view('portfolio.documents', compact('documents'));
+    }
+
+    public function blog(Request $request)
+    {
+        $search = trim((string) $request->query('q', ''));
+        $category = trim((string) $request->query('category', ''));
+
+        $posts = Post::where('is_published', true)
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                        ->orWhere('excerpt', 'like', "%{$search}%")
+                        ->orWhere('content', 'like', "%{$search}%")
+                        ->orWhere('category', 'like', "%{$search}%");
+                });
+            })
+            ->when($category !== '', function ($query) use ($category) {
+                $query->where('category', $category);
+            })
+            ->orderByDesc('published_at')
+            ->latest()
+            ->get();
+
+        $categories = Post::where('is_published', true)
+            ->distinct()
+            ->pluck('category')
+            ->filter()
+            ->values();
+
+        return view('portfolio.blog', compact('posts', 'categories', 'search', 'category'));
+    }
+
+    public function blogDetail(string $slug)
+    {
+        $post = Post::where('slug', $slug)
+            ->where('is_published', true)
+            ->firstOrFail();
+
+        return view('portfolio.blog-detail', compact('post'));
     }
 }
