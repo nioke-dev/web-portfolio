@@ -1,0 +1,33 @@
+name: Deploy to Arenhost
+
+on:
+  push:
+    branches: [ v2-laravel ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            APP_DIR="/home/nurulmus/web-portfolio"
+            if [ ! -d "$APP_DIR/.git" ]; then
+              git clone -b v2-laravel https://github.com/nioke-dev/web-portfolio.git "$APP_DIR"
+            fi
+            cd "$APP_DIR"
+            git fetch origin v2-laravel
+            git reset --hard origin/v2-laravel
+            composer install --no-dev --optimize-autoloader --no-interaction
+            if [ -f ".env" ]; then
+              php artisan migrate --force
+              php artisan optimize
+            fi
