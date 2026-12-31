@@ -159,9 +159,10 @@
           </ul>
         </div>
         <div class="relative group mx-auto w-60 h-60 md:w-full md:h-64">
-          <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-xl border-2 theme-border-accent group-hover:translate-x-2 group-hover:translate-y-2 transition-transform"></div>
-          <div class="relative w-full h-full rounded-xl theme-card border overflow-hidden">
-            <img src="{{ asset('assets/me.jpg') }}" alt="Muhammad Nurul Mustofa" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
+          <div class="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-xl border-2 theme-border-accent group-hover:translate-x-5 group-hover:translate-y-5 transition-transform duration-300"></div>
+          <div class="relative w-full h-full rounded-xl bg-[#64ffda] overflow-hidden shadow-xl transition-transform duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1">
+            <img src="{{ asset('assets/me.jpg') }}" alt="Muhammad Nurul Mustofa" class="w-full h-full object-cover object-top grayscale contrast-100 mix-blend-multiply transition-all duration-300 group-hover:grayscale-0 group-hover:mix-blend-normal" />
+            <div class="absolute inset-0 bg-[#0a192f]/30 mix-blend-screen pointer-events-none transition-opacity duration-300 group-hover:opacity-0"></div>
           </div>
         </div>
       </div>
