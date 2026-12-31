@@ -132,10 +132,19 @@
         <div class="md:col-span-2 space-y-4 theme-body leading-[1.65] max-w-[65ch]">
           <p x-html="lang === 'en' ? 'I am a <strong class=\'theme-heading\'>Fullstack Web &amp; Mobile Developer</strong> experienced in translating business requirements into clean system architectures, from database design (3NF ERD) and RESTful APIs to responsive user interfaces.' : 'Saya adalah <strong class=\'theme-heading\'>Fullstack Web &amp; Mobile Developer</strong> yang terbiasa menjembatani kebutuhan bisnis menjadi arsitektur sistem yang rapi, mulai dari perancangan database (ERD 3NF), RESTful API, hingga antarmuka pengguna yang responsif.'"></p>
           <p x-text="lang === 'en' ? 'Beyond software engineering in enterprise and tech environments, I bring practical experience in network infrastructure and hardware troubleshooting to ensure systems run reliably in production.' : 'Selain pengalaman di industri teknologi dan BUMN, saya memiliki pemahaman praktis di bidang infrastruktur jaringan dan troubleshooting perangkat keras sebagai nilai tambah dalam memastikan sistem berjalan stabil di lapangan.'"></p>
-          <div class="p-4 rounded-xl border theme-card mt-4">
-            <p class="font-mono text-[11px] theme-accent uppercase tracking-wider mb-1" x-text="lang === 'en' ? 'Formal Education' : 'Pendidikan Formal'"></p>
-            <p class="font-semibold theme-heading text-sm" x-text="lang === 'en' ? 'State Polytechnic of Malang — B.A.Sc. in Informatics Engineering' : 'Politeknik Negeri Malang — D4 Teknik Informatika'"></p>
-            <p class="font-mono text-xs theme-body mt-0.5">2022 – 2026 · GPA 3.76 / 4.00</p>
+          <div class="p-4 rounded-xl border theme-card mt-4 space-y-3">
+            <p class="font-mono text-[11px] theme-accent uppercase tracking-wider" x-text="lang === 'en' ? 'Formal Education' : 'Pendidikan Formal'"></p>
+            @forelse($educations as $edu)
+              <div>
+                <p class="font-semibold theme-heading text-sm" x-text="lang === 'en' ? '{{ addslashes($edu->institution) }} — {{ addslashes($edu->degree_en) }}' : '{{ addslashes($edu->institution) }} — {{ addslashes($edu->degree_id) }}'"></p>
+                <p class="font-mono text-xs theme-body mt-0.5">{{ $edu->period }}@if($edu->score) · {{ $edu->score }}@endif</p>
+              </div>
+            @empty
+              <div>
+                <p class="font-semibold theme-heading text-sm" x-text="lang === 'en' ? 'State Polytechnic of Malang — B.A.Sc. in Informatics Engineering' : 'Politeknik Negeri Malang — D4 Teknik Informatika'"></p>
+                <p class="font-mono text-xs theme-body mt-0.5">2022 – 2026 · GPA 3.76 / 4.00</p>
+              </div>
+            @endforelse
           </div>
           <p class="theme-heading font-semibold pt-3 text-sm">Core Tech Stack:</p>
           <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-xs pt-1">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Certification;
 use App\Models\Document;
+use App\Models\Education;
 use App\Models\Experience;
 use App\Models\Post;
 use App\Models\Project;
@@ -14,6 +15,7 @@ class PortfolioController extends Controller
     public function index()
     {
         return view('portfolio.index', [
+            'educations' => Education::orderBy('sort_order')->get(),
             'experiences' => Experience::orderBy('sort_order')->get(),
             'featuredProjects' => Project::where('is_featured', true)->orderBy('sort_order')->get(),
             'otherProjects' => Project::where('is_featured', false)->orderBy('sort_order')->get(),
