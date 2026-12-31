@@ -160,10 +160,8 @@
         </div>
         <div class="relative group mx-auto w-60 h-60 md:w-full md:h-64">
           <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-xl border-2 theme-border-accent group-hover:translate-x-2 group-hover:translate-y-2 transition-transform"></div>
-          <div class="relative w-full h-full rounded-xl theme-card border overflow-hidden flex flex-col items-center justify-center text-center p-6">
-            <img src="{{ asset('assets/logo.svg') }}" alt="Muhammad Nurul Mustofa" width="88" height="88" class="w-22 h-22 rounded-full object-cover border-2 theme-border-accent mb-3" />
-            <p class="theme-heading font-semibold text-sm">Muhammad Nurul Mustofa</p>
-            <p class="font-mono text-xs theme-accent mt-1">Software Engineer</p>
+          <div class="relative w-full h-full rounded-xl theme-card border overflow-hidden">
+            <img src="{{ asset('assets/me.jpg') }}" alt="Muhammad Nurul Mustofa" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
           </div>
         </div>
       </div>
