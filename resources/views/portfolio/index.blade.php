@@ -228,7 +228,17 @@
               <a href="{{ route('project.show', $proj->slug) }}" target="_blank" class="hover:theme-accent transition-colors" x-text="lang === 'en' ? '{{ addslashes($proj->title_en) }}' : '{{ addslashes($proj->title_id) }}'"></a>
             </h3>
             <div class="theme-card border rounded-xl p-5 shadow-lg mb-4 {{ $idx % 2 === 0 ? 'md:-ml-12 text-left md:text-right' : 'md:-mr-12' }}">
-              <p class="text-sm theme-body leading-relaxed" x-text="lang === 'en' ? '{{ addslashes($proj->summary_en) }}' : '{{ addslashes($proj->summary_id) }}'"></p>
+              <p class="text-sm theme-body leading-relaxed" x-text="lang === 'en' ? {{ Js::from($proj->summary_en) }} : {{ Js::from($proj->summary_id) }}"></p>
+              @if($proj->before_en || $proj->after_en)
+                <div class="mt-3 pt-3 border-t border-slate-200/20 space-y-1.5 text-xs text-left">
+                  @if($proj->before_en)
+                    <p class="theme-body"><span class="font-mono theme-accent font-semibold" x-text="lang === 'en' ? 'Problem:' : 'Masalah:'"></span> <span x-text="lang === 'en' ? {{ Js::from($proj->before_en) }} : {{ Js::from($proj->before_id ?? $proj->before_en) }}"></span></p>
+                  @endif
+                  @if($proj->after_en)
+                    <p class="theme-body"><span class="font-mono theme-accent font-semibold" x-text="lang === 'en' ? 'Result:' : 'Hasil:'"></span> <span x-text="lang === 'en' ? {{ Js::from($proj->after_en) }} : {{ Js::from($proj->after_id ?? $proj->after_en) }}"></span></p>
+                  @endif
+                </div>
+              @endif
             </div>
             <div class="flex flex-wrap {{ $idx % 2 === 0 ? 'md:justify-end' : '' }} gap-3 font-mono text-xs theme-body mb-4">
               @foreach($proj->tech_stack as $t)<span>{{ $t }}</span>@endforeach
