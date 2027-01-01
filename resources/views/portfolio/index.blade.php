@@ -130,8 +130,15 @@
       </div>
       <div class="grid md:grid-cols-3 gap-10 items-start">
         <div class="md:col-span-2 space-y-4 theme-body leading-[1.65] max-w-[65ch]">
-          <p x-html="lang === 'en' ? 'I am a <strong class=\'theme-heading\'>Fullstack Web &amp; Mobile Developer</strong> experienced in translating business requirements into clean system architectures, from database design (3NF ERD) and RESTful APIs to responsive user interfaces.' : 'Saya adalah <strong class=\'theme-heading\'>Fullstack Web &amp; Mobile Developer</strong> yang terbiasa menjembatani kebutuhan bisnis menjadi arsitektur sistem yang rapi, mulai dari perancangan database (ERD 3NF), RESTful API, hingga antarmuka pengguna yang responsif.'"></p>
-          <p x-text="lang === 'en' ? 'Beyond software engineering in enterprise and tech environments, I bring practical experience in network infrastructure and hardware troubleshooting to ensure systems run reliably in production.' : 'Selain pengalaman di industri teknologi dan BUMN, saya memiliki pemahaman praktis di bidang infrastruktur jaringan dan troubleshooting perangkat keras sebagai nilai tambah dalam memastikan sistem berjalan stabil di lapangan.'"></p>
+          @php
+            $p1En = $setting->about_p1_en ?? 'I am a Fullstack Web & Mobile Developer experienced in translating business requirements into clean system architectures, from database design (3NF ERD) and APIs to responsive user interfaces.';
+            $p1Id = $setting->about_p1_id ?? 'Saya adalah Fullstack Web & Mobile Developer yang terbiasa menerjemahkan kebutuhan bisnis menjadi arsitektur sistem yang rapi, mulai dari perancangan database (ERD 3NF), API, hingga antarmuka pengguna yang responsif.';
+            $p2En = $setting->about_p2_en ?? 'Beyond software engineering, I have practical experience in network infrastructure and hardware/OS troubleshooting to ensure systems run reliably in production.';
+            $p2Id = $setting->about_p2_id ?? 'Selain pengembangan perangkat lunak, saya memiliki pengalaman praktis di bidang infrastruktur jaringan dan troubleshooting perangkat keras/OS untuk memastikan sistem berjalan stabil di operasional.';
+            $skills = $setting->core_skills ?? ['Laravel / Lumen', 'PHP 8.x & MySQL', 'Next.js / React', 'Flutter (Mobile)', 'Tailwind CSS', 'Git & Testing', 'Network & Mikrotik', 'Linux & Server Ops', 'Hardware & OS Troubleshooting'];
+          @endphp
+          <p x-text="lang === 'en' ? {{ Js::from($p1En) }} : {{ Js::from($p1Id) }}"></p>
+          <p x-text="lang === 'en' ? {{ Js::from($p2En) }} : {{ Js::from($p2Id) }}"></p>
           <div class="p-4 rounded-xl border theme-card mt-4 space-y-3">
             <p class="font-mono text-[11px] theme-accent uppercase tracking-wider" x-text="lang === 'en' ? 'Formal Education' : 'Pendidikan Formal'"></p>
             @forelse($educations as $edu)
@@ -146,16 +153,11 @@
               </div>
             @endforelse
           </div>
-          <p class="theme-heading font-semibold pt-3 text-sm">Core Tech Stack:</p>
+          <p class="theme-heading font-semibold pt-3 text-sm">Core Tech Stack &amp; Skills:</p>
           <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-xs pt-1">
-            <li class="flex items-center gap-2"><span class="theme-accent">▹</span> Laravel / Lumen</li>
-            <li class="flex items-center gap-2"><span class="theme-accent">▹</span> PHP 8.3 &amp; MySQL</li>
-            <li class="flex items-center gap-2"><span class="theme-accent">▹</span> Next.js / React</li>
-            <li class="flex items-center gap-2"><span class="theme-accent">▹</span> Flutter (Mobile)</li>
-            <li class="flex items-center gap-2"><span class="theme-accent">▹</span> Tailwind CSS</li>
-            <li class="flex items-center gap-2"><span class="theme-accent">▹</span> Node.js / Express</li>
-            <li class="flex items-center gap-2"><span class="theme-accent">▹</span> RESTful API</li>
-            <li class="flex items-center gap-2"><span class="theme-accent">▹</span> Git &amp; Testing</li>
+            @foreach($skills as $skill)
+              <li class="flex items-center gap-2"><span class="theme-accent">▹</span> {{ $skill }}</li>
+            @endforeach
           </ul>
         </div>
         <div class="relative group mx-auto w-60 h-60 md:w-full md:h-64">

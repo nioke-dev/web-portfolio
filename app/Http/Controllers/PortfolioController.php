@@ -8,6 +8,7 @@ use App\Models\Education;
 use App\Models\Experience;
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 
 class PortfolioController extends Controller
@@ -15,6 +16,7 @@ class PortfolioController extends Controller
     public function index()
     {
         return view('portfolio.index', [
+            'setting' => SiteSetting::first(),
             'educations' => Education::orderBy('sort_order')->get(),
             'experiences' => Experience::orderBy('sort_order')->get(),
             'featuredProjects' => Project::where('is_featured', true)->orderBy('sort_order')->get(),
